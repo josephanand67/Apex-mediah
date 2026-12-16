@@ -6,6 +6,17 @@ import { memo } from 'react'
 import { Play, ExternalLink } from 'lucide-react'
 import { ScrollReveal, DecorativeLine } from '@/components/premium-effects'
 
+interface EventGallery {
+  title: string
+  description?: string
+  location: string
+  images: Array<{ url: string; alt: string }>
+}
+
+interface PastEventsProps {
+  gallery?: EventGallery
+}
+
 const pastEvents = [
   {
     id: 1,
@@ -30,10 +41,50 @@ const pastEvents = [
   },
 ]
 
-export const PastEvents = memo(function PastEvents() {
+export const PastEvents = memo(function PastEvents({ gallery }: PastEventsProps) {
   return (
     <section className="py-20 bg-cream">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {gallery && (
+          <section aria-labelledby="singapore-gallery-title" className="mb-20">
+            <ScrollReveal className="mb-8 text-center">
+              <span className="mb-4 inline-block rounded-full bg-gold/10 px-4 py-2 text-sm font-semibold uppercase tracking-widest text-gold">
+                {gallery.location}
+              </span>
+              <h2 id="singapore-gallery-title" className="mb-4 font-serif text-3xl font-bold text-navy md:text-4xl">
+                {gallery.title}
+              </h2>
+              {gallery.description && (
+                <p className="mx-auto max-w-2xl text-lg leading-relaxed text-charcoal/70">
+                  {gallery.description}
+                </p>
+              )}
+              <DecorativeLine className="mx-auto mt-6 max-w-xs" />
+            </ScrollReveal>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.images.map((image, index) => (
+                <figure key={image.url} className="group overflow-hidden rounded-xl bg-white shadow-md">
+                  <a href={image.url} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${image.alt}`}>
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={image.url}
+                        alt={image.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        priority={index === 0}
+                      />
+                    </div>
+                  </a>
+                  <figcaption className="px-4 py-3 text-sm leading-relaxed text-charcoal/80">
+                    {image.alt}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Section Header */}
         <ScrollReveal className="text-center mb-12">
           <span className="inline-block px-4 py-2 bg-gold/10 text-gold text-sm font-semibold uppercase tracking-widest rounded-full mb-4">
