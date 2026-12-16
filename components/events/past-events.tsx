@@ -85,9 +85,9 @@ export const PastEvents = memo(function PastEvents() {
 
   return (
     <section className="py-20 bg-cream">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <ScrollReveal className="text-center mb-12">
+        <ScrollReveal className="order-2 text-center mb-12">
           <span className="inline-block px-4 py-2 bg-gold/10 text-gold text-sm font-semibold uppercase tracking-widest rounded-full mb-4">
             Watch & Learn
           </span>
@@ -101,7 +101,7 @@ export const PastEvents = memo(function PastEvents() {
         </ScrollReveal>
 
         {/* Events Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="order-3 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pastEvents.map((event, index) => (
             <ScrollReveal key={event.id} delay={index * 50}>
               <Link
@@ -156,7 +156,7 @@ export const PastEvents = memo(function PastEvents() {
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center border-t border-navy/10 pt-12">
+        <div className="order-1 mt-12 flex justify-center border-t border-navy/10 pt-12">
           <ScrollReveal className="w-full max-w-xl">
             <Dialog open={galleryOpen} onOpenChange={setGalleryOpen}>
               <DialogTrigger asChild>
