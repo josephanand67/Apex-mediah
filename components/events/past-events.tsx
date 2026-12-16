@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { memo, useRef, useState } from 'react'
-import { Play, ExternalLink, Images, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Play, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ScrollReveal, DecorativeLine } from '@/components/premium-effects'
 import {
   Dialog,
@@ -175,12 +175,6 @@ export const PastEvents = memo(function PastEvents() {
                     <div className="absolute inset-0 bg-navy/35 transition-colors duration-300 group-hover:bg-navy/50" />
                     <span className="absolute right-3 top-3 rounded-full bg-navy/80 px-3 py-1 text-xs font-medium text-cream">
                       Gallery
-                    </span>
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-navy shadow-lg transition-transform duration-300 group-hover:scale-105">
-                        <Images aria-hidden="true" className="h-5 w-5" />
-                        View Gallery
-                      </span>
                     </span>
                   </div>
                   <div className="p-5">
