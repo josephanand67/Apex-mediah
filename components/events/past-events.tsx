@@ -87,7 +87,7 @@ export const PastEvents = memo(function PastEvents() {
     <section className="py-20 bg-cream">
       <div className="mx-auto flex max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <ScrollReveal className="order-2 text-center mb-12">
+        <ScrollReveal className="order-2 mt-12 text-center mb-12">
           <span className="inline-block px-4 py-2 bg-gold/10 text-gold text-sm font-semibold uppercase tracking-widest rounded-full mb-4">
             Watch & Learn
           </span>
