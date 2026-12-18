@@ -341,7 +341,7 @@ export const PastEvents = memo(function PastEvents() {
                   </div>
                   <div className="p-5">
                     <h3 className="mb-2 font-serif text-lg font-semibold text-navy transition-colors group-hover:text-gold">
-                      Latest Event Highlights
+                      Singapore CXO Awards 2026
                     </h3>
                     <p className="mb-3 text-sm text-charcoal/70">
                       Capturing memorable moments from Singapore CXO Award ceremony.
@@ -368,7 +368,7 @@ export const PastEvents = memo(function PastEvents() {
               >
                 <DialogHeader className="pr-10 text-left">
                   <DialogTitle className="font-serif text-xl font-semibold text-cream sm:text-2xl">
-                    Latest Event Highlights
+                    Singapore CXO Awards 2026
                   </DialogTitle>
                   <DialogDescription className="text-cream/70">
                     Moments from the Singapore CXO Award ceremony.
